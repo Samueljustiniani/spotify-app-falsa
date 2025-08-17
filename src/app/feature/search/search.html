@@ -1,0 +1,20 @@
+<input
+  type="text"
+  (keyup)="buscar($event.target.value)"
+  class="w-full p-4 rounded-full bg-gray-800 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 transition duration-300"
+  placeholder="Buscar..."
+/>
+
+<section class="mt-8">
+  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
+    <div *ngFor="let artista of artistas" class="bg-gray-800 rounded-lg p-4 shadow-xl transform transition duration-300 hover:scale-105 hover:bg-gray-700 cursor-pointer">
+      <div class="relative w-full aspect-square overflow-hidden rounded-full">
+        <img class="w-full h-full object-cover" [src]="artista.images[0]?.url" alt="Foto del artista" />
+      </div>
+      <div class="text-center mt-4">
+        <h5 class="text-white text-lg font-bold truncate">{{ artista.name }}</h5>
+        <p class="text-gray-400 text-sm mt-1">{{ artista.followers.total }} seguidores</p>
+      </div>
+    </div>
+  </div>
+</section>

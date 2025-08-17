@@ -1,0 +1,84 @@
+/* Estilos para el campo de búsqueda */
+.search-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 9999px; /* Recrea el estilo redondeado de Tailwind */
+  border: 1px solid #4a4a4a;
+  background-color: #1a1a1a;
+  color: #fff;
+  font-size: 1rem;
+  transition: all 0.2s ease-in-out;
+
+  &:focus {
+    outline: none;
+    border-color: #1ed760; /* Color de acento de Spotify */
+    box-shadow: 0 0 0 2px rgba(30, 215, 96, 0.5);
+  }
+
+  &::placeholder {
+    color: #b3b3b3;
+  }
+}
+
+/* Estilos para el contenedor de la sección */
+.artist-section {
+  padding: 3rem 0;
+}
+
+/* Estilos para el grid de artistas */
+.artist-grid {
+  display: grid;
+  gap: 1.5rem; /* Espacio entre las tarjetas */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* Estilos para las tarjetas de artista */
+.artist-card {
+  background-color: #282828;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+
+  &:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2), 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .card-img-top {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 9999px; /* Para un look circular */
+    transform: scale(0.9);
+  }
+
+  .card-body {
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .card-title {
+    color: #fff;
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+
+  .card-text {
+    color: #b3b3b3;
+    font-size: 0.875rem;
+    font-weight: 400;
+  }
+}

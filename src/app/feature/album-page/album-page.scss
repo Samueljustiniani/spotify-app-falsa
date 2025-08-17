@@ -1,0 +1,76 @@
+/* Estilos para el componente de álbumes */
+
+:host {
+  display: block;
+}
+
+.card {
+  border-radius: 0.5rem; /* rounded-lg */
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-lg */
+  overflow: hidden;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+
+  &:hover {
+    transform: scale(1.05); /* Escala la tarjeta al 105% */
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); /* shadow-2xl */
+  }
+
+  .card-img-top {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+
+  .card-body {
+    padding: 1rem;
+    background-color: #1f2937; /* bg-gray-800 */
+  }
+
+  .card-title {
+    color: #fff; /* text-white */
+    font-size: 1rem;
+    font-weight: 600; /* font-semibold */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .card-text {
+    color: #9ca3af; /* text-gray-400 */
+    font-size: 0.875rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* Estilos para el grid responsivo */
+.container {
+  display: grid;
+  gap: 1.5rem; /* gap-6 */
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* grid-cols-2 */
+}
+
+@media (min-width: 640px) { /* sm breakpoint */
+  .container {
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* sm:grid-cols-3 */
+  }
+}
+
+@media (min-width: 768px) { /* md breakpoint */
+  .container {
+    grid-template-columns: repeat(4, minmax(0, 1fr)); /* md:grid-cols-4 */
+  }
+}
+
+@media (min-width: 1024px) { /* lg breakpoint */
+  .container {
+    grid-template-columns: repeat(5, minmax(0, 1fr)); /* lg:grid-cols-5 */
+  }
+}
+
+@media (min-width: 1280px) { /* xl breakpoint */
+  .container {
+    grid-template-columns: repeat(6, minmax(0, 1fr)); /* xl:grid-cols-6 */
+  }
+}

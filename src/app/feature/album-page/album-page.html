@@ -1,0 +1,13 @@
+<section class="p-8">
+  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
+    <div *ngFor="let cancion of nuevasCanciones" class="rounded-lg shadow-lg overflow-hidden transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+      <div class="relative w-full aspect-square">
+        <img class="w-full h-full object-cover" [src]="cancion.images[0]?.url" alt="Portada del álbum">
+      </div>
+      <div class="p-4 bg-gray-800">
+        <h5 class="text-white text-md font-semibold truncate">{{ cancion.name }}</h5>
+        <p class="text-gray-400 text-sm truncate mt-1">{{ cancion.artists[0]?.name }}</p>
+      </div>
+    </div>
+  </div>
+</section>
